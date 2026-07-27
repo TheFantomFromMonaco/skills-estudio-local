@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Documento de estudio — TÍTULO DEL VIDEO</title>
+<style>
+  :root{
+    --azul:#1f4e79; --azul2:#2e6da4; --gris:#f4f6f8; --borde:#d9e2ec;
+    --clave:#b8860b; --clavebg:#fff8e6; --texto:#222; --suave:#5a6b7b;
+  }
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Helvetica Neue",Arial,sans-serif; color:var(--texto); font-size:10.5pt; line-height:1.5; margin:0; }
+  .portada{ text-align:center; padding:74px 24px 62px; border-radius:14px; background:linear-gradient(135deg,#12385c,#2e6da4); color:#fff; margin-bottom:24px; }
+  .portada .eyebrow{ letter-spacing:3px; font-size:9.5pt; text-transform:uppercase; opacity:.85; }
+  .portada h1{ font-size:27pt; margin:14px 0 8px; line-height:1.15; }
+  .portada .sub{ font-size:12pt; opacity:.92; }
+  .portada .meta{ margin-top:24px; font-size:9pt; opacity:.8; line-height:1.6; }
+  h2{ color:#fff; background:var(--azul); padding:9px 14px; border-radius:8px; font-size:14pt; margin:24px 0 12px; page-break-after:avoid; }
+  h2 .num{ opacity:.55; font-weight:400; margin-right:8px; }
+  h3{ color:var(--azul); font-size:12pt; margin:16px 0 6px; page-break-after:avoid; border-bottom:2px solid var(--borde); padding-bottom:3px; }
+  h4{ color:var(--azul2); font-size:10.5pt; margin:11px 0 4px; }
+  p{ margin:6px 0; }
+  ul,ol{ margin:6px 0 6px 4px; padding-left:20px; }
+  li{ margin:3px 0; }
+  strong{ color:#12385c; }
+  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:9.5pt; }
+  th{ background:var(--azul2); color:#fff; text-align:left; padding:7px 9px; }
+  td{ border:1px solid var(--borde); padding:6px 9px; vertical-align:top; }
+  tr:nth-child(even) td{ background:var(--gris); }
+  .clave{ background:var(--clavebg); border-left:5px solid var(--clave); border-radius:0 8px 8px 0; padding:9px 12px; margin:11px 0; font-size:10pt; page-break-inside:avoid; }
+  .clave b{ color:var(--clave); }
+  .tag{ display:inline-block; background:var(--clave); color:#fff; font-size:7pt; font-weight:700; letter-spacing:1px; padding:1px 6px; border-radius:4px; vertical-align:middle; margin-right:6px; }
+  .nota{ background:#eef4fb; border-left:5px solid var(--azul2); padding:9px 12px; border-radius:0 8px 8px 0; margin:10px 0; font-size:9.5pt; page-break-inside:avoid; }
+  .cita{ border-left:3px solid var(--borde); padding:2px 0 2px 13px; margin:9px 0 9px 4px; color:#33475b; font-style:italic; font-size:10pt; }
+  .cita b, .cita strong{ font-style:normal; }
+  .ts{ display:inline-block; background:#e8eef5; color:var(--azul); font-size:7.5pt; font-weight:700; font-family:"SF Mono",Menlo,monospace; padding:1px 5px; border-radius:3px; vertical-align:middle; margin-left:5px; }
+  h2 .ts{ background:rgba(255,255,255,.22); color:#fff; }
+  h3 .ts{ margin-left:4px; }
+  .seccion{ page-break-inside:avoid; }
+  .check li{ list-style:none; margin:8px 0; padding-left:26px; position:relative; }
+  .check li:before{ content:""; position:absolute; left:0; top:1px; width:15px; height:15px; border:2px solid var(--azul2); border-radius:4px; }
+  .check .r{ color:var(--suave); }
+  .intro{ color:var(--suave); font-size:9.5pt; border:1px dashed var(--borde); padding:11px 14px; border-radius:8px; margin-bottom:10px; }
+  .tesis{ background:var(--gris); border:1px solid var(--borde); border-radius:10px; padding:13px 16px; font-size:10.5pt; margin:12px 0; }
+  hr{ border:none; border-top:1px solid var(--borde); margin:18px 0; }
+  .footer{ text-align:center; color:var(--suave); font-size:8pt; margin-top:22px; border-top:1px solid var(--borde); padding-top:10px; }
+  .pb{ page-break-before:always; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="eyebrow">Documento de estudio</div>
+  <h1>TÍTULO DEL<br>VIDEO</h1>
+  <div class="sub">Ponente · Tipo de contenido</div>
+  <div class="meta">
+    Canal · duración · fecha<br>
+    Temas · separados · por · puntos
+  </div>
+</div>
+
+<!-- NOTA DE USO: explica los marcadores de tiempo, los bloques IDEA CLAVE y el glosario -->
+<div class="intro">
+  <strong>Cómo usar este documento.</strong> Los marcadores <span class="ts">12:03</span> remiten al minuto
+  exacto del video. Los bloques <span class="tag">IDEA CLAVE</span> son los pilares del argumento.
+  El <strong>glosario</strong> existe porque la traducción automática destroza los términos técnicos.
+</div>
+
+<!-- TESIS EN UN PÁRRAFO: el argumento completo, comprimido -->
+<div class="tesis">
+  <strong>La tesis en un párrafo.</strong> …
+</div>
+
+<!-- SECCIÓN 1: SIEMPRE el glosario del idioma original al español -->
+<h2><span class="num">1</span>Glosario imprescindible</h2>
+<table>
+  <tr><th style="width:26%">Término (original)</th><th style="width:22%">Traducción correcta</th><th>Qué significa</th></tr>
+  <tr><td><strong>Term</strong></td><td>Término</td><td>Qué significa, en una frase.</td></tr>
+</table>
+<div class="nota"><strong>Ojo con «X».</strong> Las traducciones automáticas ponen «Y». Lo correcto es «X» porque…</div>
+
+<!-- SECCIONES DE CONTENIDO: una por capítulo del video -->
+<h2><span class="num">2</span>Título de la sección<span class="ts">01:08</span></h2>
+<h3>Subtítulo<span class="ts">01:38</span></h3>
+<p>Texto con <strong>términos importantes</strong> resaltados.</p>
+<div class="cita">«Cita literal del ponente, traducida con cuidado.»</div>
+<div class="nota"><strong>Conclusión:</strong> aclaración o implicación relevante.</div>
+<div class="clave"><span class="tag">IDEA CLAVE 1</span> <b>El pilar, en negrita.</b> Por qué es un pilar.</div>
+
+<!-- TABLA COMPARATIVA cuando hay contraste entre dos enfoques -->
+<table>
+  <tr><th style="width:16%"></th><th>Opción A</th><th>Opción B</th></tr>
+  <tr><td><strong>Criterio</strong></td><td>…</td><td>…</td></tr>
+</table>
+
+<!-- CONSENSO VS PROPUESTA: incluir siempre que el ponente mezcle ambas cosas -->
+<h2><span class="num">N</span>Qué es consenso y qué no</h2>
+<table>
+  <tr><th style="width:52%">Afirmación</th><th>Estatus</th></tr>
+  <tr><td>…</td><td><strong>Establecido.</strong> …</td></tr>
+  <tr><td>…</td><td><strong>Propuesta personal del ponente</strong>, discutida. …</td></tr>
+</table>
+<div class="nota"><strong>Cómo leerlo sin comprar de más:</strong> …</div>
+
+<!-- CHECKLIST FINAL: usar class="pb" para que empiece en página nueva -->
+<h2 class="pb">✓ Checklist de autoevaluación</h2>
+<ul class="check">
+  <li>¿Pregunta? <span class="r">→ Respuesta.</span></li>
+</ul>
+
+<div class="footer">Documento de estudio elaborado a partir de la transcripción íntegra del audio original.</div>
+
+</body>
+</html>

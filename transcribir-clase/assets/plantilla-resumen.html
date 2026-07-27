@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA de resumen de estudio para PDF (diseño validado).
+  Cómo usar:
+   1. Copia este archivo y reemplaza el contenido entre marcadores <!-- CONTENIDO ... -->.
+   2. Componentes disponibles (ver ejemplos abajo):
+        - <h2><span class="num">N</span>Título</h2>   → cabecera de sección numerada
+        - <h3>…</h3> / <h4>…</h4>                       → subtítulos
+        - <table>…</table>                              → tablas comparativas
+        - <div class="examen"><span class="tag">EXAMEN</span> <b>¿Pregunta?</b> → Respuesta.</div>
+        - <div class="nota">…</div>                     → nota/aclaración azul
+        - <ul class="check"> … </ul>                    → checklist de repaso final
+        - Envuelve cada sección en <div class="seccion"> para evitar cortes de página.
+   3. Genera el PDF:
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+          --headless --disable-gpu --no-pdf-header-footer \
+          --print-to-pdf="$HOME/Downloads/Resumen de estudio - TEMA.pdf" plantilla-resumen.html
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Resumen de estudio</title>
+<style>
+  :root{
+    --azul:#1f4e79; --azul2:#2e6da4; --gris:#f4f6f8; --borde:#d9e2ec;
+    --examen:#b8860b; --examenbg:#fff8e6; --texto:#222; --suave:#5a6b7b;
+  }
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Helvetica Neue",Arial,sans-serif; color:var(--texto); font-size:11pt; line-height:1.5; margin:0; }
+  .portada{ text-align:center; padding:70px 20px 60px; border-radius:14px; background:linear-gradient(135deg,#1f4e79,#2e6da4); color:#fff; margin-bottom:26px; }
+  .portada .eyebrow{ letter-spacing:3px; font-size:10pt; text-transform:uppercase; opacity:.85; }
+  .portada h1{ font-size:30pt; margin:12px 0 6px; }
+  .portada .sub{ font-size:12pt; opacity:.9; }
+  .portada .meta{ margin-top:22px; font-size:9.5pt; opacity:.8; }
+  h2{ color:#fff; background:var(--azul); padding:9px 14px; border-radius:8px; font-size:14.5pt; margin:26px 0 12px; page-break-after:avoid; }
+  h2 .num{ opacity:.6; font-weight:400; margin-right:8px; }
+  h3{ color:var(--azul); font-size:12.5pt; margin:16px 0 6px; page-break-after:avoid; border-bottom:2px solid var(--borde); padding-bottom:3px; }
+  h4{ color:var(--azul2); font-size:11pt; margin:10px 0 4px; }
+  p{ margin:6px 0; }
+  ul,ol{ margin:6px 0 6px 4px; padding-left:20px; }
+  li{ margin:3px 0; }
+  strong{ color:#12385c; }
+  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:10pt; }
+  th{ background:var(--azul2); color:#fff; text-align:left; padding:7px 9px; }
+  td{ border:1px solid var(--borde); padding:7px 9px; vertical-align:top; }
+  tr:nth-child(even) td{ background:var(--gris); }
+  .examen{ background:var(--examenbg); border-left:5px solid var(--examen); border-radius:0 8px 8px 0; padding:9px 12px; margin:9px 0; font-size:10.5pt; page-break-inside:avoid; }
+  .examen b{ color:var(--examen); }
+  .tag{ display:inline-block; background:var(--examen); color:#fff; font-size:7.5pt; font-weight:700; letter-spacing:1px; padding:1px 6px; border-radius:4px; vertical-align:middle; margin-right:6px; }
+  .nota{ background:#eef4fb; border-left:5px solid var(--azul2); padding:9px 12px; border-radius:0 8px 8px 0; margin:10px 0; font-size:10pt; page-break-inside:avoid; }
+  .seccion{ page-break-inside:avoid; }
+  .check li{ list-style:none; margin:7px 0; padding-left:26px; position:relative; }
+  .check li:before{ content:""; position:absolute; left:0; top:1px; width:15px; height:15px; border:2px solid var(--azul2); border-radius:4px; }
+  .check .r{ color:var(--suave); }
+  .intro{ color:var(--suave); font-size:10pt; border:1px dashed var(--borde); padding:10px 14px; border-radius:8px; margin-bottom:8px; }
+  hr{ border:none; border-top:1px solid var(--borde); margin:18px 0; }
+  .footer{ text-align:center; color:var(--suave); font-size:8.5pt; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<!-- CONTENIDO: PORTADA -->
+<div class="portada">
+  <div class="eyebrow">Resumen de estudio</div>
+  <h1>TEMA DE LA CLASE</h1>
+  <div class="sub">Subtemas separados · por · puntos</div>
+  <div class="meta">Elaborado a partir de la clase grabada · Sesión N</div>
+</div>
+
+<!-- CONTENIDO: NOTA DE USO -->
+<div class="intro">
+  <strong>Cómo usar este documento:</strong> los bloques con la etiqueta
+  <span class="tag">EXAMEN</span> son puntos que el profesor marcó como pregunta de examen.
+  Al final hay un <strong>checklist de repaso</strong> con todas esas preguntas y sus respuestas.
+</div>
+
+<!-- CONTENIDO: SECCIONES (repite el patrón) -->
+<div class="seccion">
+<h2><span class="num">1</span>Título de la sección</h2>
+<ul>
+  <li>Punto clave con <strong>términos importantes</strong> resaltados.</li>
+</ul>
+<div class="examen"><span class="tag">EXAMEN</span> <b>¿Pregunta?</b> → <strong>Respuesta.</strong></div>
+<div class="nota"><strong>Nota:</strong> aclaración relevante.</div>
+</div>
+
+<!-- CONTENIDO: CHECKLIST FINAL -->
+<div class="seccion">
+<h2>✓ Checklist de repaso — Preguntas de examen</h2>
+<ul class="check">
+  <li>¿Pregunta 1? <span class="r">→ Respuesta 1.</span></li>
+</ul>
+</div>
+
+<div class="footer">Resumen de estudio · TEMA · Generado a partir de la clase grabada</div>
+
+</body>
+</html>
